@@ -72,13 +72,6 @@
   },
   "overrides": {
     "dompurify": "3.5.0",
-    "postcss-selector-parser": "7.1.8",
-    "jsdom": {
-      "parse5": "8.1.1"
-    },
-    "minimatch@^11.0.0": "11.0.10",
-    "hono": "4.13.26",
-    "semver@^6.0.0": "6.3.2",
-    "semver@^7.0.0": "7.8.6"
+    "postcss-selector-parser": "7.1.8"
   }
 }
