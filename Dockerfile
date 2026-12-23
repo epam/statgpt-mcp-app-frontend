@@ -28,10 +28,12 @@ RUN npm run build
 FROM public.ecr.aws/nginx/nginx-unprivileged:1.31.9-alpine3.24 AS runner
 
 # These packages are preinstalled in the base image, so `apk add` would not
-# update them. Upgrade libxml2 as well to address CVE-2026-86144. The base image
-# runs as UID 101, so switch to root for this layer only.
+# update them. Upgrade libxml2 as well to address CVE-2026-86144, and
+# busybox/busybox-binsh/ssl_client for CVE-2026-140044, CVE-2026-38754 and
+# CVE-2026-124747. The base image runs as UID 101, so switch to root for this
+# layer only.
 USER root
-RUN apk upgrade --no-cache zlib brotli-libs curl libcurl libexpat libx11 libxml2 libxpm libxslt musl musl-utils libcrypto3 libssl3
+RUN apk upgrade --no-cache zlib brotli-libs curl libcurl libexpat libx11 libxml2 libxpm libxslt musl musl-utils libcrypto3 libssl3 busybox busybox-binsh ssl_client
 USER 101
 
 COPY --from=builder /app/dist /usr/share/nginx/html
